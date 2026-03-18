@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevLinks
 
-## Getting Started
+A simple, modern link-in-bio style app built with Next.js App Router, Prisma, and Postgres. Users can sign up, manage a profile, add links and projects, and share a public page at `/{username}`.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Email/password auth with sessions stored in cookies
+- Public profile page: name, bio, links, and projects
+- Dashboard with profile, links, and projects editors
+- Dark UI with reusable form styles
+- Prisma + Postgres (Neon supported)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 (App Router)
+- React 19
+- Prisma ORM
+- Postgres (Neon or local)
+- Tailwind CSS v4
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local Setup
 
-## Learn More
+1. Install dependencies
 
-To learn more about Next.js, take a look at the following resources:
+   npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Create your environment file
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Create a `.env` file in the project root and add:
 
-## Deploy on Vercel
+   DATABASE_URL="your-postgres-connection-string"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Run migrations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   npx prisma migrate deploy
+
+4. Start the dev server
+
+   npm run dev
+
+Open http://localhost:3000
+
+## Common Commands
+
+- npm run dev
+- npm run build
+- npm start
+- npm run lint
+- npx prisma studio
+
+## App Routes
+
+- /signup - Create account
+- /login - Sign in
+- /dashboard - Overview
+- /dashboard/profile - Edit profile
+- /dashboard/links - Manage links
+- /dashboard/projects - Manage projects
+- /[username] - Public profile page
+
+## Project Structure
+
+- src/app - App Router pages and layouts
+- src/components - UI components and editors
+- src/actions - Server actions
+- src/lib - DB, auth, and session helpers
+- prisma - Prisma schema and migrations
+
+## Notes
+
+- After updating `.env`, restart the dev server.
+- If you use Neon, run migrations against that database to create the schema.
+
+## License
+
+MIT
